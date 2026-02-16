@@ -71,6 +71,11 @@
         .topline h1{
             margin-left: 20px;
         }
+        .description{
+            font-weight: bold;
+            font-size: 32px;
+            text-align: center;
+        }
 
         /* --- Navigation ---*/
 
@@ -431,7 +436,8 @@
             padding: 10px;
             text-align: center;
             min-width: 500px;
-            
+            justify-self: center;
+            align-self: center;
         }
 
         .location-table thead{
@@ -563,17 +569,18 @@
     </style>
 </head>
 <body>
+    <!-- Definition of values -->
    <?php 
         $subpage = "";
-        $company = "Rewe";
+        $company = "Supermarkt";
         $headline = 'Webseite';
         if($_GET['page'] =='home'){
             $headline = "Homepage";
-            $description = "Alle sind gleich!";
+            $description = "Willkommen auf der  ".$company." - Homepage";
         }
         if($_GET['page'] == 'contacts'){
             $headline = "Kontaktseite";
-            $description = "Nehmen Sie noch heute Kontakt mit uns auf.";
+            $description = "Nehmen Sie noch heute Kontakt mit uns auf";
             
 
         }
@@ -600,6 +607,8 @@
     ?>
         
     <div class="topline">
+        <!-- Firm image, if avaiable -->
+         <!-- Save image in "img" folder -->
         <div class="logo">
             <a href="index.php?page=home"> <img src="" alt="Logo"></a>
         </div>
@@ -608,7 +617,7 @@
   
     <div class="standard-container">
         <div id="main-nav">
-            
+            <!-- Navigation -->
         
             <a href="index.php?page=home" class="<?php if($_GET['page']== "home"){echo "currentpage";}?>">Home</a>
             <a href="index.php?page=contacts" class="<?php if($_GET['page']== "contacts"){echo "currentpage";}?>">Kontakte</a>
@@ -617,14 +626,16 @@
         </div>
     
         <div class="content">
+            <!-- Contact Data; phone, mail -->
             <?php 
                 $phone= '0123456789';
                 $email = 'das_ripchen@web.de';
                                
                 echo '
-                    <p>'.$description.'</p>
+                    <p class="description">'.$description.'</p>
                 
                 ';
+                // Homepage
                 if($_GET['page']=='home'){
                     echo '
                     <div id="products-main">
@@ -642,6 +653,7 @@
                                         <p class="shoplink"><a href="#">Link zum Onlineshop</a></p>
                                     </div>
                                 </li>
+                                
                                 <li>
                                     <div class="productImg">
                                         <img src="img/camera_10103747.png" alt="Bild">
@@ -692,6 +704,7 @@
                         <div class="linktoproducts"><a href="index.php?page=products">Zu den Produkten</a></div>
                     </div>';
                 }
+                // Contacts Page
                 if($_GET['page'] == 'contacts'){
                     echo '
                     <div class="contact-page">
@@ -727,6 +740,7 @@
                         </div>
                     </div>';
                 }
+                // About Page
                 if($_GET['page'] == 'about'){
                     echo'
                     <div class="about-content">
@@ -747,6 +761,7 @@
                     </div>
                     ';
                 }
+                // Team Subpage
                 if($_GET['page'] == "team"){
                     echo '
                     <div class="our-team">
@@ -838,6 +853,7 @@
                     </div>
                     ';
                 }
+                // Locations Subpage
                 if($_GET['page'] == "locations"){
                     echo '
                     <table class="location-table">
@@ -867,6 +883,7 @@
                     </table>
                     ';
                 }
+                // Products Subpage
                 if($_GET['page'] == "products"){
                     echo '
                     <div id="products-list">
@@ -939,6 +956,7 @@
                 <a href="#"><li>Kategorie 4 <br> <img src="./img/photo_13691733.png" alt="Kategorienbild"></li></a>
                 <a href="#"><li>Kategorie 5 <br> <img src="./img/photo_13691733.png" alt="Kategorienbild"></li></a>
             </ul>';
+            // Categories: Change Category Name; Add more Categories, if necessary
                 }
             ?>
         </div>

@@ -6,7 +6,7 @@
 - Datei mit Schriftart(optional)
 - Entscheidung über Farben
 - Kontaktdaten für die Contact-Page(E-Mail, Telefon, Adresse der Filiale(n))
-- Zugangsdaten zu Google oder Apple Account, wenn   Maps implementiert werden sollen (optional und kostenpflichtig)
+- Zugangsdaten zu Google oder Apple Account, wenn Maps implementiert werden sollen (optional und kostenpflichtig)
 
 **noch nicht eingebaute Funktionen:**
 
